@@ -1,0 +1,103 @@
+
+
+
+
+/* FULL BACKGROUND */
+.login-container {
+  height: 100vh;
+  width: 100%;
+  background: url("../src/assests/student.jpg") no-repeat center center/cover;
+  display: flex;
+}
+
+/* LEFT SIDE (EMPTY / IMAGE AREA) */
+.left-section {
+  flex: 1;
+}
+
+/* RIGHT SIDE (LOGIN BOX AREA) */
+.right-section {
+  width: 450px;
+  margin-left: auto;      /* push to right */
+  margin-right: 80px;     /* 👈 space from right edge */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.95);
+  padding: 40px;
+  border-radius: 12px;
+  height: fit-content;
+  align-self: center;
+  box-shadow: 0px 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+/* TITLE */
+.title {
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 24px;
+}
+
+/* FORM */
+.login-form {
+  display: flex;
+  flex-direction: column;
+}
+
+/* INPUT GROUP */
+.input-group {
+  margin-bottom: 10px;
+}
+
+/* INPUTS */
+.login-form input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+}
+
+/* BUTTON */
+.login-btn {
+  margin-top: 10px;
+  padding: 12px;
+  background-color: #22c55e;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.login-btn:hover {
+  background-color: #16a34a;
+}
+
+/* ERROR TEXT */
+.error-text {
+  color: red;
+  font-size: 12px;
+  margin-bottom: 10px;
+}
+
+/* REGISTER */
+.subtitle {
+  margin-top: 15px;
+  text-align: center;
+}
+
+.register-btn {
+  margin-left: 5px;
+  padding: 5px 10px;
+  background-color: #334155;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.register-container {
+  height: 100vh;
+  width: 100%;
+  background: url("../src/assests/laptop.jpg") no-repeat center center/cover;
+  display: flex;
+}

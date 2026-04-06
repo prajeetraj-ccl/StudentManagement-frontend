@@ -1,0 +1,33 @@
+.pagination {
+  text-align: center;
+  margin-top: 20px;
+}
+
+/* Buttons */
+.page-btn {
+  padding: 8px 18px;
+  margin: 0 8px;
+  border: none;
+  border-radius: 8px;
+  background-color: #693360;
+  color: white;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+/* Hover effect */
+.page-btn:hover {
+  background-color: #0284c7;
+}
+
+/* Disabled state */
+.page-btn:disabled {
+  background-color: #947e5d;
+  cursor: not-allowed;
+}
+
+/* Page text */
+.page-text {
+  font-weight: 500;
+  margin: 0 10px;
+}

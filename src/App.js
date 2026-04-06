@@ -1,24 +1,49 @@
-import logo from './logo.svg';
-import './App.css';
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import Dashboard from "./pages/Dashboard";
+import Schools from "./pages/Schools";
+import Students from "./pages/Students";
+import LoginPage from "./pages/LoginPage";
+import Register from "./pages/Register";
+import ProtectedRoute from "./components/ProtectedRoute";
+import DeletedSchools from "./pages/DeletedSchools";
+import DeletedStudents from "./pages/DeletedStudents";
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<LoginPage />} />
+        <Route path="/register" element={<Register />} />
+        
+
+        <Route
+        
+          path="/dashboard"
+          
+          element={
+            <ProtectedRoute>
+              <Dashboard />
+              
+            </ProtectedRoute>
+          }
         >
-          Learn React
-        </a>
-      </header>
-    </div>
+            <Route
+    index
+    element={
+      <>
+        <DeletedSchools />
+        <DeletedStudents />
+      </>
+    }
+  />
+          
+          <Route path="schools" element={<Schools />} />
+          <Route path="students" element={<Students />} />
+          <Route path="deleted-schools" element={<DeletedSchools />} />
+          <Route path="deleted-students" element={<DeletedStudents />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
   );
 }
 

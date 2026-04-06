@@ -11,3 +11,117 @@ code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
     monospace;
 }
+.search-container {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.search-container input {
+  width: 700px;
+  padding: 8px;
+}
+
+/* FORM ROW */
+.form-row {
+  display: flex;
+  gap: 60px;
+  margin-bottom: 20px;
+}
+
+.form-row input {
+  padding: 10px;
+  width: 250px;
+  text-align: center;
+}
+
+.form-row button {
+  padding: 8px 32px;
+  background-color: #22c55e;
+  color: white;
+  border: none;
+  cursor: pointer;
+  border-radius: 20px;
+}
+
+.form-row button:hover {
+  background-color: #16a34a;
+}
+
+/* REGISTER BUTTON */
+.register-btn {
+  background-color: #334155;
+  color: aliceblue;
+  padding: 5px;
+  border-radius: 10px;
+}
+
+/* GLOBAL FONT */
+* {
+  font-family: 'Inter', sans-serif;
+}
+
+/* FORM ROW 2 (YOUR SCHOOLS FORM) */
+.form-row2 {
+  display: flex;              /* ❗ you commented this before */
+  gap: 20px;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.form-row2 input {
+  padding: 10px;
+  width: 250px;
+  text-align: center;
+}
+
+/* ❗ FIXED button selector */
+.form-row2 button {
+  padding: 8px 32px;
+  background-color: #22c55e;
+  color: white;
+  border: none;
+  cursor: pointer;
+  border-radius: 20px;
+}
+
+/* ❗ FIXED hover selector */
+.form-row2 button:hover {
+  background-color: #16a34a;
+}
+/* REGISTER PAGE BACKGROUND */
+
+
+.pagination {
+  text-align: center;
+  margin-top: 20px;
+}
+
+/* Buttons */
+.page-btn {
+  padding: 8px 18px;
+  margin: 0 8px;
+  border: none;
+  border-radius: 8px;
+  background-color: #0ea5e9;
+  color: white;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+/* Hover effect */
+.page-btn:hover {
+  background-color: #0284c7;
+}
+
+/* Disabled state */
+.page-btn:disabled {
+  background-color: #94a3b8;
+  cursor: not-allowed;
+}
+
+/* Page text */
+.page-text {
+  font-weight: 500;
+  margin: 0 10px;
+}
