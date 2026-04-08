@@ -16,7 +16,7 @@ const Schools = () => {
   });
 
   const [editId, setEditId] = useState(null);
-
+const role = localStorage.getItem("role");
   const token = localStorage.getItem("token");
 
   // ✅ FETCH SCHOOLS
@@ -38,7 +38,9 @@ const Schools = () => {
       );
 
       const result = await res.json();
-      setData(result || []);
+      // setData(result || []);
+      console.log("RESULT ", result);
+      setData(result);
     } catch (err) {
       console.error("Fetch error:", err);
       setData([]);
@@ -129,17 +131,19 @@ const Schools = () => {
           onChange={(e) => setForm({ ...form, address: e.target.value })}
         />
 
-        <button onClick={handleSubmit}>
-          {editId ? "Update" : "Add"}
-        </button>
+      {role === "ADMIN" && (
+     <button onClick={handleSubmit}>
+      {editId ? "Update" : "Add"}
+    </button>
+)}
       </div>
 
-      <Table
-        columns={["id", "name", "address"]}
-        data={data}
-        onEdit={handleEdit}
-        onDelete={handleDelete}
-      />
+     <Table
+       columns={["id", "name", "address"]}
+       data={data}
+       onEdit={role === "ADMIN" ? handleEdit : null}
+       onDelete={role === "ADMIN" ? handleDelete : null}
+/>
 
       <Pagination page={page} setPage={setPage} data={data} />
     </div>

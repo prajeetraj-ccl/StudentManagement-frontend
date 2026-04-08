@@ -127,35 +127,46 @@ const Students = () => {
   });
 
   const [editId, setEditId] = useState(null);
-
+const role = localStorage.getItem("role");
   const token = localStorage.getItem("token");
-
+console.log("TOKEN SENT:", token);
   // ✅ FETCH DATA
-  const fetchStudents = async () => {
-    try {
-      const query = new URLSearchParams({
-        page,
-        limit: 7,
-        search: debouncedSearch,
-      }).toString();
+ const fetchStudents = async () => {
+  const token = localStorage.getItem("token");  // get token
 
-      const res = await fetch(
-        `http://localhost:5000/students?${query}`,
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        }
-      );
+  if (!token) {
+    alert("Please login first");
+    window.location.href = "/login";  // redirect to login
+    return;
+  }
 
-      const result = await res.json();
-      setData(result.data || []);
-    } catch (err) {
-      console.error("Fetch error:", err);
-      setData([]);
+  try {
+    const query = new URLSearchParams({
+      page,
+      limit: 7,
+      search: debouncedSearch,
+    }).toString();
+
+    const res = await fetch(`http://localhost:5000/students?${query}`, {
+      headers: {
+        Authorization: `Bearer ${token}`, // send token
+      },
+    });
+
+    if (res.status === 401) {
+      localStorage.clear(); // remove invalid token
+      alert("Session expired. Please login again.");
+      window.location.href = "/";
+      return;
     }
-  };
 
+    const result = await res.json();
+    setData(result.data || []);
+  } catch (err) {
+    console.error("Fetch error:", err);
+    setData([]);
+  }
+};
   useEffect(() => {
     fetchStudents();
   }, [page, debouncedSearch]);
@@ -249,17 +260,20 @@ const Students = () => {
           }
         />
 
-        <button onClick={handleSubmit}>
-          {editId ? "Update" : "Add"}
-        </button>
+      {(role === "ADMIN" || role === "SCHOOL") && (
+       <button onClick={handleSubmit}>
+         {editId ? "Update" : "Add"}
+       </button>
+)}
       </div>
 
-      <Table
-        columns={["id", "name", "email", "age", "school_id"]}
-        data={data}
-        onEdit={handleEdit}
-        onDelete={handleDelete}
-      />
+        <Table
+      columns={["id", "name", "email", "age", "school_id"]}
+      data={data}
+      onEdit={handleEdit}
+      onDelete={handleDelete}
+    />
+
 
       <Pagination page={page} setPage={setPage} data={data} />
     </div>
